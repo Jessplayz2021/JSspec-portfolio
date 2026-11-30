@@ -13,7 +13,7 @@ The site has three modes, picked from the menu in the top-right corner like the 
 | **Race** (`race.html`) | A personal Forza archive: a leaderboard of my recorded Matsumi Climb runs. |
 | **Support** (`support.html`) | A contact form, useful links and a short FAQ. |
 
-**The Race leaderboard** is built in the browser from a snapshot of my lap-time spreadsheet (99 runs at the moment). You can search by car, status or notes, filter by class, show only the fastest run per car, and see the gap to the overall or class leader. Clicking a build opens its details, notes and any other runs of the same car. It's a personal archive, not an official or global leaderboard.
+**The Race leaderboard** is built in the browser from a snapshot of my JS SPEC // MATSUMI board (100 runs at the moment). You can search by car, status or notes, filter by class, show only the fastest run per car, and see the gap to the overall or class leader. Clicking a build opens its details, notes and any other runs of the same car. It's a personal archive, not an official or global leaderboard.
 
 **The Support form** doesn't send anything to a server. The site is static, so the form opens a pre-filled email draft in the visitor's own email app.
 
@@ -37,13 +37,17 @@ Then visit <http://localhost:8000>.
 
 ## Updating the leaderboard
 
-`tools/Update-Leaderboard.ps1` reads the Matsumi `.xlsx` workbook directly (Excel isn't needed), sorts and ranks every run, and rewrites `leaderboard-data.js`:
+The board lives in [JS SPEC // MATSUMI](https://github.com/Jessplayz2021/js-spec-matsumi) now, so the site is updated from there. With this repo next to `js-spec-matsumi`, run this in the Matsumi folder:
 
-```powershell
-powershell -ExecutionPolicy Bypass -File tools\Update-Leaderboard.ps1 -Workbook "path\to\JS_Matsumi_Leaderboard.xlsx"
+```text
+npm run export:site
 ```
 
-The page works everything else out from the data (run totals, class filters, gaps and the featured times), so no HTML changes are needed after an update. `Get-Help tools\Update-Leaderboard.ps1 -Full` lists the column headers it recognises.
+It reads the running Matsumi app (or its runs file if it's closed), sorts and ranks every run, and rewrites `../JSspec-portfolio/leaderboard-data.js` with the same fields as before. Dates and drivetrains are left out on purpose. Commit the changed file to publish it.
+
+The page works everything else out from the data (run totals, class filters, gaps and the featured times), so no HTML changes are needed after an update.
+
+The old way still works from a spreadsheet: `tools/Update-Leaderboard.ps1` reads a `.xlsx` workbook directly, and `Get-Help tools\Update-Leaderboard.ps1 -Full` lists the column headers it recognises.
 
 ## Deployment
 
