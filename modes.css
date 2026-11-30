@@ -372,6 +372,8 @@ body[data-mode="eco"] .feature {
 }
 .filter-bar span { opacity: .65; font-size: 11px; margin-left: 5px; }
 .filter-bar button[aria-pressed="true"] { background: var(--race-accent); color: #211919; }
+/* Solid instead of faded: the .65 opacity left the count at 3.37:1 on the accent; #402726 is 4.97:1. */
+.filter-bar button[aria-pressed="true"] span { opacity: 1; color: #402726; }
 .board-result-count { color: #b9aeb0; font-size: 12px; margin-bottom: 13px; }
 .table-scroll { overflow-x: auto; border: 1px solid #653b40; border-radius: 8px; }
 .board-table { width: 100%; border-collapse: collapse; background: #1d2022; min-width: 960px; }
@@ -438,6 +440,8 @@ body[data-mode="eco"] .feature {
 .support-form .action-link { cursor: pointer; justify-self: start; }
 .support-feedback { min-height: 25px; color: var(--eco) !important; font-size: 13px; }
 .support-note { font-size: 13px; }
+/* The link colour is only 1.08:1 against the note text, so the underline is what marks it as a link. */
+.support-note a { text-decoration: underline; text-underline-offset: 2px; }
 .support-links { display: grid; gap: 13px; margin-top: 32px; }
 .support-links a { display: flex; align-items: center; justify-content: space-between; border: 1px solid #496651; border-radius: 12px; padding: 15px 18px; font-weight: 750; }
 .support-links a:hover { border-color: var(--eco); color: var(--eco); }

@@ -1,5 +1,8 @@
 // All four pages share this file. The HTML's data-mode identifies the current interface.
 const activeMode = document.body.dataset.mode || "eco";
+// Pages that aren't a mode themselves (Support sets data-page) borrow a mode's look, but none of
+// the picker's modes is "current" there, so every button navigates and none shows as pressed.
+const onModePage = !document.body.dataset.page;
 const settingsButton = document.getElementById("settingsBtn");
 const settingsPanel = document.getElementById("settingsPanel");
 const modeWrap = document.querySelector(".mode-wrap");
@@ -30,10 +33,10 @@ if (settingsButton && settingsPanel) {
         const button = document.getElementById(`${mode}Btn`);
         if (!button) continue;
 
-        button.setAttribute("aria-pressed", String(mode === activeMode));
+        if (onModePage) button.setAttribute("aria-pressed", String(mode === activeMode));
         button.addEventListener("click", () => {
             showSettings(false);
-            if (mode !== activeMode) {
+            if (mode !== activeMode || !onModePage) {
                 window.location.assign(modeRoutes[mode]);
             }
         });
@@ -54,7 +57,7 @@ document.querySelectorAll("[data-current-year]").forEach((node) => {
 const existingYear = document.getElementById("year");
 if (existingYear) existingYear.textContent = new Date().getFullYear();
 
-// Race Mode: build the leaderboard from the spreadsheet snapshot, including notes.
+// Race Mode: build the leaderboard from the Matsumi board snapshot, including notes.
 // Counts, class buttons, gaps and featured times are all worked out from the data,
 // so regenerating leaderboard-data.js is the only step needed after new runs.
 const leaderboardData = window.JS_LEADERBOARD || [];
@@ -145,7 +148,7 @@ if (boardBody) {
         const extras = [build.drive, build.date].filter(Boolean).map((value) => ` · ${value}`).join("");
         document.getElementById("buildDialogTitle").textContent = build.car;
         document.getElementById("buildDialogMeta").textContent =
-            `#${build.rank} overall · #${classRank.get(build)} of ${classTotals.get(cls)} in ${cls} · ${build.class} ${build.pi}${extras} · Spreadsheet row ${build.sourceRow}`;
+            `#${build.rank} overall · #${classRank.get(build)} of ${classTotals.get(cls)} in ${cls} · ${build.class} ${build.pi}${extras} · Board row ${build.sourceRow}`;
         document.getElementById("buildDialogTime").textContent = build.time;
 
         const overallGap = build.ms - overallBestMs;
