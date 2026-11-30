@@ -1,5 +1,8 @@
 // All four pages share this file. The HTML's data-mode identifies the current interface.
 const activeMode = document.body.dataset.mode || "eco";
+// Pages that aren't a mode themselves (Support sets data-page) borrow a mode's look, but none of
+// the picker's modes is "current" there, so every button navigates and none shows as pressed.
+const onModePage = !document.body.dataset.page;
 const settingsButton = document.getElementById("settingsBtn");
 const settingsPanel = document.getElementById("settingsPanel");
 const modeWrap = document.querySelector(".mode-wrap");
@@ -30,10 +33,10 @@ if (settingsButton && settingsPanel) {
         const button = document.getElementById(`${mode}Btn`);
         if (!button) continue;
 
-        button.setAttribute("aria-pressed", String(mode === activeMode));
+        if (onModePage) button.setAttribute("aria-pressed", String(mode === activeMode));
         button.addEventListener("click", () => {
             showSettings(false);
-            if (mode !== activeMode) {
+            if (mode !== activeMode || !onModePage) {
                 window.location.assign(modeRoutes[mode]);
             }
         });
