@@ -57,7 +57,7 @@ document.querySelectorAll("[data-current-year]").forEach((node) => {
 const existingYear = document.getElementById("year");
 if (existingYear) existingYear.textContent = new Date().getFullYear();
 
-// Race Mode: build the leaderboard from the spreadsheet snapshot, including notes.
+// Race Mode: build the leaderboard from the Matsumi board snapshot, including notes.
 // Counts, class buttons, gaps and featured times are all worked out from the data,
 // so regenerating leaderboard-data.js is the only step needed after new runs.
 const leaderboardData = window.JS_LEADERBOARD || [];
@@ -148,7 +148,7 @@ if (boardBody) {
         const extras = [build.drive, build.date].filter(Boolean).map((value) => ` · ${value}`).join("");
         document.getElementById("buildDialogTitle").textContent = build.car;
         document.getElementById("buildDialogMeta").textContent =
-            `#${build.rank} overall · #${classRank.get(build)} of ${classTotals.get(cls)} in ${cls} · ${build.class} ${build.pi}${extras} · Spreadsheet row ${build.sourceRow}`;
+            `#${build.rank} overall · #${classRank.get(build)} of ${classTotals.get(cls)} in ${cls} · ${build.class} ${build.pi}${extras} · Board row ${build.sourceRow}`;
         document.getElementById("buildDialogTime").textContent = build.time;
 
         const overallGap = build.ms - overallBestMs;
