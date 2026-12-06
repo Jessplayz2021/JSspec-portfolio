@@ -49,6 +49,16 @@ The page works everything else out from the data (run totals, class filters, gap
 
 The old way still works from a spreadsheet: `tools/Update-Leaderboard.ps1` reads a `.xlsx` workbook directly, and `Get-Help tools\Update-Leaderboard.ps1 -Full` lists the column headers it recognises.
 
+## Tests
+
+`tests/site.test.mjs` checks the leaderboard data and the page's no-JavaScript fallbacks. It needs Node.js 20 or later and nothing else (`package.json` has no dependencies, so there's nothing to install):
+
+```text
+npm test
+```
+
+It checks that every run has the expected fields, ranks run 1 to N with no gaps or repeats and follow the times, each `ms` matches its displayed `time`, no text is empty or a placeholder (empty notes are only listed as a to-do), every featured card on `race.html` matches a run (and its hard-coded time and class/PI match it too), and every hard-coded run count in the HTML equals the number of runs. Run it after exporting from Matsumi and before committing.
+
 ## Deployment
 
 The site is hosted on GitHub Pages from the root of the `main` branch. The `CNAME` file points it at the custom domain `jsspec.uk`, with HTTPS enforced. Pushing to `main` publishes the site.
