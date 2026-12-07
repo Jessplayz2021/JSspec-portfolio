@@ -1,6 +1,6 @@
 # JS Spec
 
-The source of **[jsspec.uk](https://jsspec.uk)**, my personal portfolio. GitHub Pages serves the site straight from this repository, so what's on `main` is what's live.
+The source of **[portfolio.jsspec.uk](https://portfolio.jsspec.uk)**, my personal portfolio. GitHub Pages serves the site straight from this repository, so what's on `main` is what's live.
 
 ## What's on the site
 
@@ -57,13 +57,24 @@ The old way still works from a spreadsheet: `tools/Update-Leaderboard.ps1` reads
 npm test
 ```
 
-It checks that every run has the expected fields, ranks run 1 to N with no gaps or repeats and follow the times, each `ms` matches its displayed `time`, no text is empty or a placeholder (empty notes are only listed as a to-do), every featured card on `race.html` matches a run (and its hard-coded time and class/PI match it too), and every hard-coded run count in the HTML equals the number of runs. Run it after exporting from Matsumi and before committing.
+It checks that every run has the expected fields, ranks run 1 to N with no gaps or repeats and follow the times, each `ms` matches its displayed `time`, no text is empty or a placeholder (empty notes are only listed as a to-do), every featured card on `race.html` matches a run (and its hard-coded time and class/PI match it too), every hard-coded run count in the HTML equals the number of runs, `CNAME` is `portfolio.jsspec.uk`, and the only links to the bare `jsspec.uk` are the "JS SPEC, the business" links on the home and Support pages. Run it after exporting from Matsumi and before committing.
 
 ## Deployment
 
-The site is hosted on GitHub Pages from the root of the `main` branch. The `CNAME` file points it at the custom domain `jsspec.uk`, with HTTPS enforced. Pushing to `main` publishes the site.
+The site is hosted on GitHub Pages from the root of the `main` branch. The `CNAME` file points it at the custom domain `portfolio.jsspec.uk`, with HTTPS enforced. Pushing to `main` publishes the site.
+
+The portfolio used to live at `jsspec.uk`. That address is now the home of JS SPEC, the business: a separate site in its own repository, which also holds the redirect pages that send the portfolio's old paths (`/race.html`, `/support.html` and so on) here. The home page footer and the Support page link to it as "JS SPEC, the business: jsspec.uk".
+
+### Moving to portfolio.jsspec.uk (go-live order)
+
+1. **Before merging:** add the DNS record `CNAME portfolio -> jessplayz2021.github.io`. If the domain's DNS is on Cloudflare, set it to *DNS only* (grey cloud), not proxied, or GitHub can't issue the HTTPS certificate.
+2. **Merge this move and the new jsspec.uk site close together.** Between the two merges `jsspec.uk` has nothing on it, so keep that gap short.
+3. **After merging:** open the repo's Settings > Pages, check the custom domain shows `portfolio.jsspec.uk` with a passing DNS check, and tick **Enforce HTTPS** once the certificate is ready (it can take a few minutes, sometimes up to an hour).
+4. A browser that was remembered for `/hub` and `/radar` on the old address isn't remembered on the new one: open `/hub?me` on portfolio.jsspec.uk once on each of your devices.
 
 ## Other JS Spec projects
+
+- **JS SPEC, the business**: lives at [jsspec.uk](https://jsspec.uk).
 
 - **[JS SPEC // TUNE](https://github.com/Jessplayz2021/js-spec-tune)**: a tuning calculator for Forza-style racing games. Live at [tune.jsspec.uk](https://tune.jsspec.uk).
 - **[JS SPEC // GARAGE DRAFT](https://github.com/Jessplayz2021/js-spec-garage)**: a car-building draft game that predicts a build's Matsumi time from real runs.
