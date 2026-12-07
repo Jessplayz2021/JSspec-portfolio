@@ -4,8 +4,9 @@
 //   /hub, /radar   a remembered browser goes straight into the private app
 // Everyone else goes straight to the home page. There is no other option, page or parameter.
 // The real lock is elsewhere: Tailscale, plus a login check on each private app. The flag lives
-// only in this browser's storage for jsspec.uk; nothing is sent anywhere. To forget a device,
-// clear jsspec.uk's site data in that browser.
+// only in this browser's storage for portfolio.jsspec.uk; nothing is sent anywhere. To forget a
+// device, clear portfolio.jsspec.uk's site data in that browser. A browser remembered on the old
+// address (jsspec.uk) isn't remembered here: open /hub?me on the new address once.
 (function () {
     const KEY = "jsspec-door-device";
     const HOME = "../index.html";

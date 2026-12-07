@@ -208,7 +208,71 @@ test("the no-JS run count in the HTML equals the number of runs", () => {
     assert.deepEqual(problems, []);
 });
 
+// ---- The address: portfolio.jsspec.uk, with jsspec.uk as the business home ------------------
+
+function siteFiles(dir, extensions) {
+    return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+        if (entry.name.startsWith(".") || entry.name === "node_modules") return [];
+        const path = join(dir, entry.name);
+        if (entry.isDirectory()) return siteFiles(path, extensions);
+        return extensions.some((extension) => entry.name.endsWith(extension)) ? [path] : [];
+    });
+}
+
+// Every <a> whose href is on the bare jsspec.uk (not a subdomain), with its link text.
+export function bareDomainLinks(html) {
+    return [...html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)]
+        .map((match) => ({ whole: match[0], href: attr(match[1], "href"), text: stripTags(match[2]).replace(/\s+/g, " ") }))
+        .filter((link) => link.href !== undefined && /^(?:https?:)?\/\/jsspec\.uk(?:[/?#:]|$)/i.test(link.href));
+}
+
+// Every mention of the bare jsspec.uk in some text (not tune.jsspec.uk, an email address and so on).
+export const bareDomainMentions = (text) => [...text.matchAll(/(?<![\w.@-])jsspec\.uk\b[^\s"'<>)]*/gi)].map((match) => match[0]);
+
+const BUSINESS_HOME = "https://jsspec.uk/";
+const BUSINESS_TEXT = "JS SPEC, the business: jsspec.uk";
+
+test("CNAME points GitHub Pages at portfolio.jsspec.uk", () => {
+    assert.equal(readFileSync(join(siteRoot, "CNAME"), "utf8").trim(), "portfolio.jsspec.uk");
+});
+
+test("the home and Support pages link to the business at jsspec.uk", () => {
+    for (const page of ["index.html", "support.html"]) {
+        const links = bareDomainLinks(readFileSync(join(siteRoot, page), "utf8"));
+        assert.ok(links.some((link) => link.href === BUSINESS_HOME && link.text.startsWith(BUSINESS_TEXT)),
+            `${page} has no "${BUSINESS_TEXT}" link to ${BUSINESS_HOME}`);
+    }
+});
+
+test("the bare jsspec.uk only appears as the business link, never as this site", () => {
+    const problems = [];
+    for (const file of siteFiles(siteRoot, [".html", ".js", ".css"])) {
+        const name = relative(siteRoot, file).replace(/\\/g, "/");
+        let rest = readFileSync(file, "utf8");
+        for (const link of bareDomainLinks(rest)) {
+            if (link.href === BUSINESS_HOME && link.text.startsWith(BUSINESS_TEXT)) rest = rest.replace(link.whole, "");
+            else problems.push(`${name}: link to ${link.href} ("${link.text}") treats jsspec.uk as this site; it's the business site now`);
+        }
+        // Outside the business links, the only mention allowed is door.js's note about the old address.
+        const mentions = bareDomainMentions(rest);
+        const allowed = name === "door.js" ? ["jsspec.uk"] : [];
+        if (JSON.stringify(mentions) !== JSON.stringify(allowed)) {
+            problems.push(`${name}: expected ${JSON.stringify(allowed)} outside the business links, found ${JSON.stringify(mentions)}`);
+        }
+    }
+    assert.deepEqual(problems, []);
+});
+
 // ---- The helpers themselves ------------------------------------------------------------------
+
+test("helpers: finding the bare jsspec.uk", () => {
+    const html = '<a href="https://jsspec.uk/">JS SPEC, the business: <b>jsspec.uk</b></a>'
+        + '<a href="https://tune.jsspec.uk/">Tune</a><a href="//jsspec.uk/race.html">Race</a><a href="mailto:me@jsspec.uk">Mail</a>';
+    assert.deepEqual(bareDomainLinks(html).map((link) => [link.href, link.text]),
+        [["https://jsspec.uk/", "JS SPEC, the business: jsspec.uk"], ["//jsspec.uk/race.html", "Race"]]);
+    assert.deepEqual(bareDomainMentions("tune.jsspec.uk me@jsspec.uk portfolio.jsspec.uk https://jsspec.uk/race.html (jsspec.uk) jsspec.ukx"),
+        ["jsspec.uk/race.html", "jsspec.uk"]);
+});
 
 test("helpers: times, text and HTML parsing", () => {
     assert.equal(timeToMs("2:18.066"), 138066);
