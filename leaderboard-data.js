@@ -30,7 +30,7 @@ window.JS_LEADERBOARD = [
     "time": "1:54.844",
     "ms": 114844,
     "status": "JS Insanity/Rebuild",
-    "notes": "I rebuilt it and it fucking murdered the opps",
+    "notes": "I rebuilt it and it absolutely buried the opps",
     "sourceRow": 4,
     "rank": 3
   },
@@ -62,7 +62,7 @@ window.JS_LEADERBOARD = [
     "pi": 979,
     "time": "1:58.325",
     "ms": 118325,
-    "status": "JS UHHH fuck it",
+    "status": "JS UHHH send it",
     "notes": "Did what mclaren had human rights for",
     "sourceRow": 7,
     "rank": 6
@@ -96,7 +96,7 @@ window.JS_LEADERBOARD = [
     "time": "2:00.375",
     "ms": 120375,
     "status": "JS Insanity/Gripster",
-    "notes": "Midnight Blue/Grips your ass and gaps you",
+    "notes": "Midnight Blue/Grips, then gaps you",
     "sourceRow": 10,
     "rank": 9
   },
@@ -117,7 +117,7 @@ window.JS_LEADERBOARD = [
     "pi": 940,
     "time": "2:04.173",
     "ms": 124173,
-    "status": "JS Fuck it",
+    "status": "JS Send it",
     "notes": "Mclaren was too watered down for ts",
     "sourceRow": 12,
     "rank": 11
@@ -129,7 +129,7 @@ window.JS_LEADERBOARD = [
     "time": "2:05.235",
     "ms": 125235,
     "status": "JS Insanity/RWD benchmark",
-    "notes": "Fucked around and found out",
+    "notes": "Messed around and found out",
     "sourceRow": 13,
     "rank": 12
   },
@@ -140,7 +140,7 @@ window.JS_LEADERBOARD = [
     "time": "2:05.317",
     "ms": 125317,
     "status": "JS Insanity/Rebuild",
-    "notes": "Fucked around a made a hypercar wear a tuxedo",
+    "notes": "Messed around and made a hypercar wear a tuxedo",
     "sourceRow": 14,
     "rank": 13
   },
@@ -260,8 +260,8 @@ window.JS_LEADERBOARD = [
     "pi": 900,
     "time": "2:12.400",
     "ms": 132400,
-    "status": "JS Fuck it / Gentleman spec",
-    "notes": "clean car until you shit yourself",
+    "status": "JS Send it / Gentleman spec",
+    "notes": "clean car until it scares you",
     "sourceRow": 25,
     "rank": 24
   },
@@ -271,7 +271,7 @@ window.JS_LEADERBOARD = [
     "pi": 874,
     "time": "2:12.846",
     "ms": 132846,
-    "status": "JS Fuck it/ old",
+    "status": "JS Send it/ old",
     "notes": "Similar feel to the bmws but a little bit more spinny",
     "sourceRow": 26,
     "rank": 25
@@ -294,7 +294,7 @@ window.JS_LEADERBOARD = [
     "time": "2:13.391",
     "ms": 133391,
     "status": "JS Mental",
-    "notes": "Fucking shifting like a proper porsche",
+    "notes": "Shifting like a proper porsche",
     "sourceRow": 28,
     "rank": 27
   },
@@ -326,7 +326,7 @@ window.JS_LEADERBOARD = [
     "pi": 856,
     "time": "2:13.810",
     "ms": 133810,
-    "status": "JS Fuck it",
+    "status": "JS Send it",
     "notes": "UHHH idk",
     "sourceRow": 31,
     "rank": 30
@@ -382,7 +382,7 @@ window.JS_LEADERBOARD = [
     "time": "2:16.230",
     "ms": 136230,
     "status": "JS Stealth/OGV2",
-    "notes": "Despite being rwd its amazing, MOTHERFUCKER gripped",
+    "notes": "Despite being rwd its amazing, the thing GRIPPED",
     "sourceRow": 36,
     "rank": 35
   },
@@ -470,7 +470,7 @@ window.JS_LEADERBOARD = [
     "time": "2:18.290",
     "ms": 138290,
     "status": "JS old/stealth",
-    "notes": "Stealthy bitch, gonna fuck you up. Caused a storm",
+    "notes": "Stealthy thing, gonna ruin your day. Caused a storm",
     "sourceRow": 44,
     "rank": 43
   },
@@ -514,7 +514,7 @@ window.JS_LEADERBOARD = [
     "time": "2:19.285",
     "ms": 139285,
     "status": "JS What-if",
-    "notes": "AWD version but turned out shit",
+    "notes": "AWD version but turned out rough",
     "sourceRow": 48,
     "rank": 47
   },
@@ -756,7 +756,7 @@ window.JS_LEADERBOARD = [
     "time": "2:24.207",
     "ms": 144207,
     "status": "Pre-JS",
-    "notes": "Preserved but shit, shifting slow and nothing to back it up",
+    "notes": "Preserved but rough, shifting slow and nothing to back it up",
     "sourceRow": 70,
     "rank": 69
   },
@@ -777,7 +777,7 @@ window.JS_LEADERBOARD = [
     "pi": 789,
     "time": "2:24.502",
     "ms": 144502,
-    "status": "JS Failure/Boring ASF",
+    "status": "JS Failure/Boring as they come",
     "notes": "Im disappointed, This build… Will be stripped…",
     "sourceRow": 72,
     "rank": 71
@@ -799,7 +799,7 @@ window.JS_LEADERBOARD = [
     "pi": 819,
     "time": "2:24.841",
     "ms": 144841,
-    "status": "JS Fuck it",
+    "status": "JS Send it",
     "notes": "Purple fridge hunting down supercars",
     "sourceRow": 74,
     "rank": 73
@@ -833,7 +833,7 @@ window.JS_LEADERBOARD = [
     "time": "2:25.532",
     "ms": 145532,
     "status": "JS RAHHHHHH/stealth",
-    "notes": "Literally camo and a fucking drag build, brakes no likey",
+    "notes": "Literally camo and a full drag build, brakes no likey",
     "sourceRow": 77,
     "rank": 76
   },

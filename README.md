@@ -8,8 +8,8 @@ The site has three modes, picked from the menu in the top-right corner like the 
 
 | Page | What it is |
 | --- | --- |
-| **Eco** (`index.html`) | The main portfolio: who I am, selected projects, an about section and contact links. |
-| **Sport** (`sport.html`) | A developer workbench: the projects I'm working on now and how I approach them. |
+| **Eco** (`index.html`) | The main portfolio: who I am, how changes get checked before they ship, selected projects, the code I wrote myself, and contact links. |
+| **Sport** (`sport.html`) | A developer workbench: how the review pipeline works, and smaller projects. |
 | **Race** (`race.html`) | A personal Forza archive: a leaderboard of my recorded Matsumi Climb runs. |
 | **Support** (`support.html`) | A contact form, useful links and a short FAQ. |
 
@@ -24,6 +24,10 @@ Plain HTML, CSS and JavaScript. No framework, no build step and no dependencies.
 - `style.css` holds the base styles; `modes.css` adds the mode-specific designs and phone layouts.
 - `script.js` is shared by every page. It runs the mode picker (each page sets `data-mode` on `<body>`, and the picker moves between pages), the leaderboard and the Support form.
 - `leaderboard-data.js` is the leaderboard snapshot. It's generated, not edited by hand (see below).
+
+- `images/` holds the screenshots, icons and the share picture. The app screenshots are the real apps running with demo data, never live data.
+
+**Who wrote what:** I wrote the original site by hand. The December 2026 refresh (new home and Sport pages, screenshots and phone menu) was written by Claude to my brief, and it only went live when I merged it.
 
 ## Run it locally
 
@@ -43,7 +47,7 @@ The board lives in [JS SPEC // MATSUMI](https://github.com/Jessplayz2021/js-spec
 npm run export:site
 ```
 
-It reads the running Matsumi app (or its runs file if it's closed), sorts and ranks every run, and rewrites `../JSspec-portfolio/leaderboard-data.js` with the same fields as before. Dates and drivetrains are left out on purpose. Commit the changed file to publish it.
+It reads the running Matsumi app (or its runs file if it's closed), sorts and ranks every run, and rewrites `../JSspec-portfolio/leaderboard-data.js` with the same fields as before. Dates and drivetrains are left out on purpose. Then run `npm run tidy:board` in this folder: it swaps the swearing in the notes for the public version (the Matsumi board keeps the originals). Commit the changed file to publish it.
 
 The page works everything else out from the data (run totals, class filters, gaps and the featured times), so no HTML changes are needed after an update.
 
@@ -57,7 +61,7 @@ The old way still works from a spreadsheet: `tools/Update-Leaderboard.ps1` reads
 npm test
 ```
 
-It checks that every run has the expected fields, ranks run 1 to N with no gaps or repeats and follow the times, each `ms` matches its displayed `time`, no text is empty or a placeholder (empty notes are only listed as a to-do), every featured card on `race.html` matches a run (and its hard-coded time and class/PI match it too), every hard-coded run count in the HTML equals the number of runs, `CNAME` is `portfolio.jsspec.uk`, and the only links to the bare `jsspec.uk` are the "JS SPEC, the business" links on the home and Support pages. Run it after exporting from Matsumi and before committing.
+It checks that every run has the expected fields, ranks run 1 to N with no gaps or repeats and follow the times, each `ms` matches its displayed `time`, no text is empty or a placeholder (empty notes are only listed as a to-do), every picture exists and has a description, GitHub links only go to repositories listed as public, every featured card on `race.html` matches a run (and its hard-coded time and class/PI match it too), every hard-coded run count in the HTML equals the number of runs, `CNAME` is `portfolio.jsspec.uk`, and the only links to the bare `jsspec.uk` are the "JS SPEC, the business" links on the home and Support pages. Run it after exporting from Matsumi and before committing.
 
 ## Deployment
 

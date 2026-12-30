@@ -270,7 +270,9 @@ body[data-mode="eco"] .feature {
 }
 
 .console-panel .prompt { color: var(--sport-accent); }
-.console-panel .comment { color: #7f9b8c; }
+.console-panel .comment { color: #8fa99b; }
+.console-panel .ok { color: #8ceca8; }
+.console-panel .no { color: #ff8f8a; }
 
 .sport-band {
     display: grid;
@@ -292,7 +294,7 @@ body[data-mode="eco"] .feature {
 .technical-card {
     display: flex;
     flex-direction: column;
-    min-height: 360px;
+    min-height: 280px;
     padding: 28px;
     border: 1px solid #5b5e4c;
     background: linear-gradient(155deg, #303429, #202724);
@@ -301,11 +303,16 @@ body[data-mode="eco"] .feature {
 }
 
 .technical-card:hover { transform: translateY(-4px); border-color: var(--sport-accent); }
-.technical-card h3 { font-size: 25px; letter-spacing: -.05em; margin: 42px 0 8px; }
+.technical-card h3 { font-size: 23px; letter-spacing: -.03em; margin: 22px 0 8px; }
 .technical-card p { margin: 0 0 30px; }
 .technical-card a { color: var(--sport-accent); font-weight: 800; margin-top: auto; }
 .technical-card .tag { font-size: 10px; font-weight: 850; letter-spacing: .15em; color: var(--sport-accent); }
-.technical-card .stamp { color: #787e6f; font-size: 63px; font-weight: 900; line-height: 1; }
+.technical-card .status { margin-top: auto; }
+.technical-card.short { min-height: 0; }
+.technical-card.short h3 { margin-top: 0; }
+.technical-card.short p { margin-bottom: 0; }
+.technical-section .more { margin: 22px 0 0; }
+.technical-section .more a { color: var(--sport-accent); font-weight: 800; }
 
 /* RACE: personal Forza benchmark display, with intentionally sharper geometry. */
 .race-hero { position: relative; padding: 50px 0 78px; overflow: hidden; }
@@ -460,8 +467,6 @@ body[data-mode="eco"] .feature {
 
 @media (max-width: 700px) {
     .subpage main { padding-top: 55px; }
-    .subpage .nav { gap: 12px; padding: 9px 12px; }
-    .subpage .nav-links { display: none; }
     .subpage .brand { gap: 9px; letter-spacing: .035em; font-size: 13px; }
     .subpage .mode { padding: 8px 10px; font-size: 11px; }
     .subpage .settings-panel { width: min(240px, calc(100vw - 45px)); }
@@ -471,7 +476,7 @@ body[data-mode="eco"] .feature {
     .technical-section, .leaderboard-section, .faq-section { padding-top: 60px; }
     .technical-grid, .race-metrics { grid-template-columns: 1fr; }
     .technical-card:last-child { grid-column: auto; }
-    .technical-card { min-height: 300px; }
+    .technical-card { min-height: 0; }
     .section-intro { display: block; }
     .section-intro p { margin-top: 16px; }
     .race-hero { padding: 24px 0 55px; }
