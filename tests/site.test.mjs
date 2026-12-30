@@ -10,7 +10,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
-import { SWEARING } from "../tools/tidy-board.mjs";
+import { SWAPS, SWEARING, tidy } from "../tools/tidy-board.mjs";
 
 const siteRoot = process.env.SITE_ROOT || fileURLToPath(new URL("..", import.meta.url));
 
@@ -322,6 +322,16 @@ test("helpers: finding the bare jsspec.uk", () => {
         [["https://jsspec.uk/", "JS SPEC, the business: jsspec.uk"], ["//jsspec.uk/race.html", "Race"]]);
     assert.deepEqual(bareDomainMentions("tune.jsspec.uk me@jsspec.uk portfolio.jsspec.uk https://jsspec.uk/race.html (jsspec.uk) jsspec.ukx"),
         ["jsspec.uk/race.html", "jsspec.uk"]);
+});
+
+test("helpers: tidying the board swaps every phrase, in any case, and a second go changes nothing", () => {
+    for (const [from, to] of SWAPS) {
+        assert.equal(tidy(`"${from.toUpperCase()}",`), `"${to}",`);
+        assert.match(from, SWEARING);
+        assert.doesNotMatch(to, SWEARING);
+        assert.equal(tidy(to), to);
+    }
+    assert.equal(tidy("Documented best"), "Documented best");
 });
 
 test("helpers: times, text and HTML parsing", () => {

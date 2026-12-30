@@ -27,7 +27,7 @@ Plain HTML, CSS and JavaScript. No framework, no build step and no dependencies.
 
 - `images/` holds the screenshots, icons and the share picture. The app screenshots are the real apps running with demo data, never live data.
 
-**Who wrote what:** I wrote this site by hand. The December 2026 refresh (new home and Sport pages, screenshots and phone menu) was written by Claude to my brief, and it only went live when I merged it.
+**Who wrote what:** I wrote the original site by hand. The December 2026 refresh (new home and Sport pages, screenshots and phone menu) was written by Claude to my brief, and it only went live when I merged it.
 
 ## Run it locally
 
