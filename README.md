@@ -47,7 +47,7 @@ The board lives in [JS SPEC // MATSUMI](https://github.com/Jessplayz2021/js-spec
 npm run export:site
 ```
 
-It reads the running Matsumi app (or its runs file if it's closed), sorts and ranks every run, and rewrites `../JSspec-portfolio/leaderboard-data.js` with the same fields as before. Dates and drivetrains are left out on purpose. Commit the changed file to publish it.
+It reads the running Matsumi app (or its runs file if it's closed), sorts and ranks every run, and rewrites `../JSspec-portfolio/leaderboard-data.js` with the same fields as before. Dates and drivetrains are left out on purpose. Then run `npm run tidy:board` in this folder: it swaps the swearing in the notes for the public version (the Matsumi board keeps the originals). Commit the changed file to publish it.
 
 The page works everything else out from the data (run totals, class filters, gaps and the featured times), so no HTML changes are needed after an update.
 

@@ -10,6 +10,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
+import { SWEARING } from "../tools/tidy-board.mjs";
 
 const siteRoot = process.env.SITE_ROOT || fileURLToPath(new URL("..", import.meta.url));
 
@@ -260,6 +261,13 @@ test("the bare jsspec.uk only appears as the business link, never as this site",
             problems.push(`${name}: expected ${JSON.stringify(allowed)} outside the business links, found ${JSON.stringify(mentions)}`);
         }
     }
+    assert.deepEqual(problems, []);
+});
+
+test("no swearing on the public site (run `npm run tidy:board` after an export)", () => {
+    const problems = ["leaderboard-data.js", "index.html", "sport.html", "race.html", "support.html"]
+        .flatMap((name) => readFileSync(join(siteRoot, name), "utf8").split("\n")
+            .filter((line) => SWEARING.test(line)).map((line) => `${name}: ${line.trim()}`));
     assert.deepEqual(problems, []);
 });
 
