@@ -5,7 +5,19 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#101619">
+    <meta name="description" content="Jess Bradford: software developer heading into DevOps, from a mechanical engineering background. Founder of JS SPEC.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://portfolio.jsspec.uk/">
+    <meta property="og:title" content="Jess Bradford, software and DevOps">
+    <meta property="og:description" content="Apps, automation and the review pipeline behind them.">
+    <meta property="og:image" content="https://portfolio.jsspec.uk/images/share.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Jess Bradford, software and DevOps, beside a screenshot of the Strict Dad review page">
+    <meta name="twitter:card" content="summary_large_image">
     <title>Jess Bradford — JS Spec</title>
+    <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="modes.css">
 </head>
@@ -14,7 +26,7 @@
     <div class="nav-wrap">
         <nav class="nav shell" aria-label="Main navigation"><a class="brand" href="#top"><span
                     class="brand-mark">JS</span><span>JS SPEC</span></a>
-            <div class="nav-links"><a href="#projects">Projects</a><a href="#about">About</a><a
+            <div class="nav-links"><a href="#pipeline">Pipeline</a><a href="#projects">Projects</a><a href="#about">About</a><a
                     href="#contact">Contact</a><a href="support.html">Support</a></div>
             <div class="mode-wrap">
                 <button class="mode" id="settingsBtn" aria-expanded="false" aria-controls="settingsPanel">
@@ -30,90 +42,137 @@
     </div>
     <main id="top" class="shell">
         <section class="hero" aria-label="Introduction">
-            <div><span class="availability"><span class="dot"></span> Open to software opportunities</span>
+            <div><span class="availability"><span class="dot"></span> Open to software and DevOps roles</span>
                 <h1>Jess<br><span>Bradford.</span></h1>
-                <p class="lead">Software developer with an engineering mindset.</p>
-                <p class="hero-copy">I build practical applications, explore automation and turn complex problems into
-                    clear, useful software. Working with Python, JavaScript and web technologies — with a growing
-                    interest in DevOps.</p>
-                <div class="actions"><a class="btn primary" href="#projects">Explore my work <span>↗</span></a><a
+                <p class="lead">Software developer heading into DevOps, from a mechanical engineering background.</p>
+                <p class="hero-copy">I write Python and JavaScript, and I run JS SPEC: a family of small apps, plus the pipeline that checks
+                    whether a change is good enough to ship.</p>
+                <div class="actions"><a class="btn primary" href="#pipeline">See how it ships <span>↓</span></a><a
                         class="btn secondary" href="https://github.com/Jessplayz2021" target="_blank"
                         rel="noopener">GitHub ↗</a></div>
             </div>
-            <a class="feature" href="https://onenudge.jsspec.uk/" aria-label="Visit OneNudge">
-                <div class="feature-head"><span>FEATURED PROJECT / 001</span><span>↗</span></div>
-                <div class="feature-identity"><span class="feature-glyph">{ }</span><span
-                        class="feature-category">EDUCATION / AUTOMATION</span></div>
-                <h2>OneNudge</h2>
-                <p>Helping college tutors reduce repetitive administration through smarter communication workflows.</p>
-                <div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span
-                        class="chip">JavaScript</span><span class="chip">In development</span></div>
+            <a class="feature" href="https://github.com/Jessplayz2021/js-spec-strict-dad" target="_blank" rel="noopener">
+                <div class="feature-head"><span>FEATURED PROJECT</span><span>↗</span></div>
+                <img class="shot" src="images/strict-dad.webp" width="1400" height="875" alt="Strict Dad's status page: four recent verdicts on made-up pull requests, three passed and one failed with a high finding">
+                <h2>Strict Dad</h2>
+                <p>A code reviewer that says no. It runs the tests and security checks, gets an independent AI review, then signs the
+                    verdict, so a forged one is refused.</p>
+                <div class="chips"><span class="chip">Node.js</span><span class="chip">GitHub Actions</span><span
+                        class="chip">In daily use</span></div>
             </a>
         </section>
-        <p class="signature">Built with curiosity. Engineered through trial and error. <span>— JS SPEC</span></p>
-        <div class="stack"><span>PYTHON</span><span>JAVASCRIPT</span><span>HTML &
-                CSS</span><span>SQLITE</span><span>AUTOMATION</span><span>NETWORKING</span></div>
+        <div class="stack"><span>PYTHON</span><span>JAVASCRIPT</span><span>HTML &amp; CSS</span><span>SQLITE</span><span>GIT &amp; GITHUB
+                ACTIONS</span><span>NETWORKING</span></div>
+        <section id="pipeline" class="section">
+            <div class="section-head">
+                <div>
+                    <div class="eyebrow">01 / The pipeline</div>
+                    <h2>Fast to build.<br>Hard to merge.</h2>
+                </div>
+                <p>AI agents write most of the JS SPEC code. That only works if nothing is taken on trust, so
+                    changes go through a gate before they merge.</p>
+            </div>
+            <ol class="steps">
+                <li><h3>I approve the idea</h3><p>Anyone can propose work. Nothing joins the queue until I approve it, and editing it
+                        afterwards takes it back out.</p></li>
+                <li><h3>It's built on a branch</h3><p>An agent or I do the work and open a pull request. Agents aren't allowed to approve
+                        their own work.</p></li>
+                <li><h3>Strict Dad checks it</h3><p>Tests, security checks and an AI review of that exact commit, with a signed
+                        verdict. One new push and it starts again.</p></li>
+                <li><h3>I decide</h3><p>I look at what changed and press Merge. If the signature, the commit or the checks don't add up,
+                        the button won't work.</p></li>
+            </ol>
+            <figure class="wide-shot">
+                <img class="shot" src="images/idm.webp" width="1400" height="875" loading="lazy" alt="IDM's approvals page: a made-up agent proposal with a plain-English summary, waiting for Approve or Reject">
+                <figcaption><strong>JS SPEC // IDM</strong> is where I approve ideas and merge pull requests, from the PC or, for
+                    approvals, my phone. It's private, so this is its demo with made-up data. <a class="text-link" href="sport.html">How the
+                        checks work ↗</a></figcaption>
+            </figure>
+        </section>
         <section id="projects" class="section">
             <div class="section-head">
                 <div>
-                    <div class="eyebrow">01 / Selected work</div>
-                    <h2>Projects built<br>with purpose.</h2>
+                    <div class="eyebrow">02 / Selected work</div>
+                    <h2>Built to be used.</h2>
                 </div>
-                <p>A few pieces of the JS Spec family — small, self-hosted apps that run my own setup, built and
-                    tested properly.</p>
+                <p>I set the brief for each of these, reviewed and quality-checked the result, and decided what shipped.</p>
             </div>
             <div class="project-grid">
                 <article class="project">
-                    <div class="art"><span class="art-number">01</span><span class="art-label">SELF-HOSTED /
-                            DASHBOARD</span></div>
+                    <img class="shot" src="images/hub.webp" width="1400" height="875" loading="lazy" alt="The JS Spec Hub home page with four of six apps running and a round engine start-stop button">
                     <div class="project-body">
-                        <div class="project-top"><span>Node.js · PWA</span><span>01</span></div>
-                        <h3>JS Spec Hub</h3>
-                        <p>One home page for every app I run: live status and uptime, widgets, and a BMW-style engine
-                            button that starts or stops the lot — from the PC or my phone.</p>
-                        <div class="chips"><span class="chip">Node.js</span><span class="chip">Security</span></div><a
-                            class="text-link" href="mailto:jsspec.contact@gmail.com?subject=JS%20Spec%20Hub">Ask me about
-                            it ↗</a>
+                        <div class="project-top"><span>Node.js · PWA</span></div>
+                        <h3>JS SPEC // HUB</h3>
+                        <p>One home page for every app I run: live status and uptime, widgets, and a BMW-style engine button that
+                            starts or stops the lot, from the PC or my phone.</p>
+                        <a class="text-link" href="mailto:jsspec.contact@gmail.com?subject=JS%20Spec%20Hub">Private. Ask me about it ↗</a>
                     </div>
                 </article>
                 <article class="project">
-                    <div class="art"><span class="art-number">02</span><span class="art-label">DESKTOP APP /
-                            DATA</span></div>
+                    <img class="shot" src="images/tune.webp" width="1400" height="875" loading="lazy" alt="JS Spec Tune showing suggested tyre pressures and gearing for a car, each with a reason">
                     <div class="project-body">
-                        <div class="project-top"><span>Node.js · Desktop</span><span>02</span></div>
-                        <h3>JS Spec Matsumi</h3>
-                        <p>A lap-time board for Forza's Matsumi Climb, packaged as a Windows app: class benchmarks, the
-                            PI frontier and a rulebook that judges every build.</p>
-                        <div class="chips"><span class="chip">Node.js</span><span class="chip">Rules engine</span></div><a
-                            class="text-link" href="race.html">See the live board ↗</a>
+                        <div class="project-top"><span>JavaScript · Live</span></div>
+                        <h3>JS SPEC // TUNE</h3>
+                        <p>A tuning calculator for Forza-style racing games. Put in a car's numbers and get a starting setup, with a
+                            reason for every value.</p>
+                        <a class="text-link" href="https://tune.jsspec.uk/">Try it ↗</a>
                     </div>
                 </article>
                 <article class="project">
-                    <div class="art"><span class="art-number">03</span><span class="art-label">LINUX /
-                            DEVOPS</span></div>
+                    <img class="shot" src="images/onenudge.webp" width="1400" height="875" loading="lazy" alt="OneNudge's reminder dashboard with fields for a student, an employer and a due date">
                     <div class="project-body">
-                        <div class="project-top"><span>Linux · systemd</span><span>03</span></div>
-                        <h3>JS Spec OS</h3>
-                        <p>Turns a mini PC into a dedicated JS Spec server: every app as a service, a locked-down
-                            firewall, and nightly updates that are tested first and rolled back if they fail.</p>
-                        <div class="chips"><span class="chip">Linux</span><span class="chip">CI</span></div><a
-                            class="text-link" href="mailto:jsspec.contact@gmail.com?subject=JS%20Spec%20OS">Ask me about
-                            it ↗</a>
+                        <div class="project-top"><span>JavaScript · Live</span></div>
+                        <h3>OneNudge</h3>
+                        <p>Helps apprenticeship tutors write employer emails and student texts without starting from scratch each
+                            time. Nothing sends itself.</p>
+                        <a class="text-link" href="https://onenudge.jsspec.uk/">Try it ↗</a>
                     </div>
                 </article>
+                <article class="project">
+                    <div class="shot term" role="img" aria-label="Example of the JS Spec OS login banner: five of five apps up"><pre aria-hidden="true"><b>$</b> ssh mini-pc
+JS SPEC // OS
+<i>●</i> 5/5 apps up</pre></div>
+                    <div class="project-body">
+                        <div class="project-top"><span>Linux · systemd · Bash</span></div>
+                        <h3>JS SPEC // OS</h3>
+                        <p>An install kit that turns a mini PC into a server: every app as a service, a locked-down firewall, and
+                            nightly updates that are tested first and rolled back if they fail.</p>
+                        <a class="text-link" href="mailto:jsspec.contact@gmail.com?subject=JS%20Spec%20OS">Private. Ask me about it ↗</a>
+                    </div>
+                </article>
+            </div>
+            <p class="also">Also public: <a href="https://github.com/Jessplayz2021/js-spec-garage">Garage Draft</a>, a car-building game
+                that predicts your lap time, and <a href="https://github.com/Jessplayz2021/js-spec-convert">Convert</a>, which converts
+                files without uploading them.</p>
+        </section>
+        <section id="by-hand" class="section">
+            <div class="section-head">
+                <div>
+                    <div class="eyebrow">03 / Written by me</div>
+                    <h2>My own code.</h2>
+                </div>
+                <p>I learned by writing it myself. It's why I can tell when an agent hands me something that isn't right.</p>
+            </div>
+            <div class="hand-list">
+                <article><h3>JS Network Scanner</h3><p>A Python desktop tool that shows your connection, checks where a fault is and
+                        tests TCP ports.</p><a class="text-link" href="https://github.com/Jessplayz2021/JS-Network-Scanner">Read the code ↗</a></article>
+                <article><h3>Dealership system</h3><p>Vehicle sales, customers and the workflows around them, in Python. Private while
+                        I finish it.</p><span class="status">In progress</span></article>
+                <article><h3>This site</h3><p>Three modes, a searchable board of 100 lap times, and no framework or build step. I wrote
+                        the original by hand.</p><a class="text-link" href="https://github.com/Jessplayz2021/JSspec-portfolio">Read the code ↗</a></article>
             </div>
         </section>
         <section id="about" class="section about">
             <div>
-                <div class="eyebrow">02 / About me</div>
-                <h2>Curious by<br>design.</h2>
+                <div class="eyebrow">04 / About me</div>
+                <h2>Curious by design.</h2>
                 <div class="callout">From mechanical engineering to software engineering.</div>
             </div>
             <div>
-                <p>I'm Jess — a self-taught programmer with a background in hands-on engineering. I enjoy understanding
+                <p>I'm Jess, a self-taught programmer with a background in hands-on engineering. I enjoy understanding
                     how systems work, finding what can be improved, and building software that makes things easier.</p>
-                <p>Whether it's a Python application, a network tool or a solution for a real user, I like learning by
-                    building. My long-term direction is software engineering and DevOps.</p><a
+                <p>I founded JS SPEC to build software around real problems. My long-term direction is
+                    software engineering and DevOps, and I'm open to roles in both.</p><a
                     href="mailto:jsspec.contact@gmail.com" class="btn secondary">Get in touch ↗</a>
             </div>
         </section>

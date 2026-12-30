@@ -6,7 +6,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
@@ -260,6 +260,48 @@ test("the bare jsspec.uk only appears as the business link, never as this site",
             problems.push(`${name}: expected ${JSON.stringify(allowed)} outside the business links, found ${JSON.stringify(mentions)}`);
         }
     }
+    assert.deepEqual(problems, []);
+});
+
+// ---- Projects, pictures and share previews ----------------------------------------------------
+
+const pages = ["index.html", "sport.html", "race.html", "support.html"];
+const page = (name) => readFileSync(join(siteRoot, name), "utf8");
+
+// Public repositories the site may link to. A private one is a 404 for everybody else, so check a
+// repository is public on GitHub before adding it here.
+const PUBLIC_REPOS = ["js-spec-strict-dad", "js-spec-garage", "js-spec-convert", "js-spec-ideas", "JSspec-portfolio",
+    "JS-Network-Scanner", "OneNudge"];
+
+test("GitHub links only go to repositories known to be public", () => {
+    const problems = pages.flatMap((name) => [...page(name).matchAll(/github\.com\/Jessplayz2021\/([\w.-]+)/g)]
+        .filter((match) => !PUBLIC_REPOS.includes(match[1])).map((match) => `${name}: ${match[1]}`));
+    assert.deepEqual(problems, []);
+});
+
+test("every picture exists, says what it shows and reserves its space", () => {
+    const problems = pages.flatMap((name) => [...page(name).matchAll(/<img\b([^>]*)>/g)].flatMap((match) => {
+        const src = attr(match[1], "src");
+        const missing = ["alt", "width", "height"].filter((key) => !attr(match[1], key));
+        return [...(existsSync(join(siteRoot, src)) ? [] : [`${name}: no file ${src}`]), ...missing.map((key) => `${name}: ${src} has no ${key}`)];
+    }));
+    assert.deepEqual(problems, []);
+});
+
+test("every page has a description, a share picture and icons that exist", () => {
+    for (const name of pages) {
+        const html = page(name);
+        assert.match(html, /<meta name="description" content="[^"]{20,}">/, name);
+        assert.match(html, /<meta property="og:title" content="[^"]+">/, name);
+        assert.match(html, /<meta property="og:image" content="https:\/\/portfolio\.jsspec\.uk\/images\/share\.png">/, name);
+        for (const file of ["images/icon.svg", "images/apple-touch-icon.png"]) assert.ok(html.includes(`href="${file}"`), `${name}: ${file}`);
+    }
+    for (const file of ["share.png", "icon.svg", "apple-touch-icon.png"]) assert.ok(existsSync(join(siteRoot, "images", file)), file);
+});
+
+test("links to a section on the same site land on one that exists", () => {
+    const problems = pages.flatMap((name) => [...page(name).matchAll(/href="([\w.-]*)#([\w-]+)"/g)]
+        .filter((match) => !page(match[1] || name).includes(`id="${match[2]}"`)).map((match) => `${name}: ${match[1]}#${match[2]}`));
     assert.deepEqual(problems, []);
 });
 

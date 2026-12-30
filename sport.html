@@ -4,8 +4,15 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#1d211f">
-    <meta name="description" content="JS Spec Sport Mode: Jess Bradford's software engineering workbench, experiments and active projects.">
+    <meta name="description" content="JS Spec Sport Mode: how Jess Bradford's review pipeline works, and the projects on the bench.">
+    <meta property="og:title" content="Sport Mode: under the bonnet">
+    <meta property="og:description" content="How Jess Bradford's review pipeline works, and the projects on the bench.">
+    <meta property="og:url" content="https://portfolio.jsspec.uk/sport.html">
+    <meta property="og:image" content="https://portfolio.jsspec.uk/images/share.png">
+    <meta name="twitter:card" content="summary_large_image">
     <title>Sport Mode — JS Spec</title>
+    <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="modes.css">
 </head>
@@ -34,25 +41,23 @@
             <div>
                 <span class="eyeline">Mode 02 / Developer workbench</span>
                 <h1 class="sport-title">SPORT<small>Engineering the details.</small></h1>
-                <p class="lede">A closer look under the bonnet: Python, networking, automation and the software I build to solve real problems.</p>
+                <p class="lede">A closer look under the bonnet: how a change gets checked, and what happens when something goes wrong.</p>
                 <p>No inflated performance numbers. Just the projects, decisions and experiments behind JS Spec.</p>
                 <div class="sport-actions">
-                    <a class="action-link" href="#workbench">Open the workbench ↘</a>
+                    <a class="action-link" href="#checks">See the checks ↓</a>
                     <a class="action-link secondary" href="https://github.com/Jessplayz2021" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
                 </div>
             </div>
-            <aside class="console-panel" aria-label="Sport mode console illustration">
-                <div class="console-bar"><span>JS SPEC / BUILD LOG</span><span class="console-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
-                <pre><span class="prompt">$</span> js-spec --mode sport
-<span class="comment"># Developer workbench</span>
-focus = [
-  "Python",
-  "Automation",
-  "Networking"
-]
+            <aside class="console-panel" aria-label="Example of a pull request being refused">
+                <div class="console-bar"><span>EXAMPLE / PULL REQUEST</span><span class="console-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+                <pre><span class="ok">✓</span> strict-dad/tests
+  <span class="comment">syntax check and npm test</span>
+<span class="ok">✓</span> strict-dad/security
+  <span class="comment">secrets, eval, new packages</span>
+<span class="no">✗</span> strict-dad/ai-review
+  <span class="comment">failed: 1 high</span>
 
-status = "learning by building"
-<span class="prompt">✓</span> Ready to experiment</pre>
+<span class="prompt">Merge</span> refused</pre>
             </aside>
         </section>
 
@@ -62,32 +67,51 @@ status = "learning by building"
             <div><span>03 / CURRENT DIRECTION</span><strong>Software &amp; DevOps</strong></div>
         </div>
 
+        <section class="technical-section" id="checks">
+            <div class="section-intro">
+                <div><span class="eyeline">How the checks work</span><h2>A green tick isn't proof.</h2></div>
+                <p>Three decisions behind Strict Dad and IDM, and the problem each one solves.</p>
+            </div>
+            <div class="technical-grid">
+                <article class="technical-card short">
+                    <h3>Signed, not claimed</h3>
+                    <p>Anything with write access can post a green status. Strict Dad looks at the workflow runs themselves, then signs its verdict for one commit on one base. IDM checks that signature before Merge will work.</p>
+                </article>
+                <article class="technical-card short">
+                    <h3>Unsure means no</h3>
+                    <p>A missing run, an unreadable file or a diff that's too big never counts as a pass. It either waits or fails, and says why in plain English.</p>
+                </article>
+                <article class="technical-card short">
+                    <h3>A stop that stands alone</h3>
+                    <p>One button to close the JS SPEC apps and the AI agents on my PC, and keep them closed. It doesn't rely on any of the things it's stopping. It's installed, and its first full practice run is next.</p>
+                </article>
+            </div>
+            <p class="more"><a href="https://github.com/Jessplayz2021/js-spec-strict-dad" target="_blank" rel="noopener noreferrer">Read Strict Dad's code ↗</a></p>
+        </section>
+
         <section class="technical-section" id="workbench">
             <div class="section-intro">
-                <div><span class="eyeline">Engineering log</span><h2>Projects in the workshop.</h2></div>
-                <p>Working code, experiments and ideas that are still being improved. Each one teaches me something different.</p>
+                <div><span class="eyeline">Engineering log</span><h2>On the bench.</h2></div>
+                <p>Smaller projects, including the ones I wrote from scratch.</p>
             </div>
             <div class="technical-grid">
                 <article class="technical-card">
-                    <span class="tag">AUTOMATION / IN DEVELOPMENT</span>
-                    <span class="stamp" aria-hidden="true">01</span>
-                    <h3>OneNudge</h3>
-                    <p>Exploring ways to make student, tutor and employer communication less repetitive.</p>
-                    <a href="https://onenudge.jsspec.uk/">Visit the live project ↗</a>
+                    <span class="tag">PYTHON / WRITTEN BY ME</span>
+                    <h3>JS Network Scanner</h3>
+                    <p>Connection details, a health check that says where the fault probably is, nearby Wi-Fi and TCP port checks, in a desktop window.</p>
+                    <a href="https://github.com/Jessplayz2021/JS-Network-Scanner" target="_blank" rel="noopener noreferrer">Read the code ↗</a>
                 </article>
                 <article class="technical-card">
-                    <span class="tag">PYTHON / NETWORKING</span>
-                    <span class="stamp" aria-hidden="true">02</span>
-                    <h3>JS Network Tool</h3>
-                    <p>Wi-Fi information, OS-aware diagnostics and TCP connection checks, wrapped in a desktop GUI.</p>
-                    <a href="https://github.com/Jessplayz2021/JS-Network-Scanner" target="_blank" rel="noopener noreferrer">Explore the repository ↗</a>
+                    <span class="tag">PYTHON / WRITTEN BY ME</span>
+                    <h3>Dealership system</h3>
+                    <p>Vehicle sales, customers and the workflows around them. I'm still building it, so the code is private for now.</p>
+                    <span class="status">In progress</span>
                 </article>
                 <article class="technical-card">
-                    <span class="tag">PYTHON / DATA STRUCTURES</span>
-                    <span class="stamp" aria-hidden="true">03</span>
-                    <h3>Dealership System</h3>
-                    <p>Simulating vehicle sales, customers and related dealership workflows, with new features being developed.</p>
-                    <a href="https://github.com/Jessplayz2021/Dealership-management-system" target="_blank" rel="noopener noreferrer">Explore the repository ↗</a>
+                    <span class="tag">NODE.JS / DATA</span>
+                    <h3>Garage Draft</h3>
+                    <p>A car-building game with budget and class limits. A model fitted on my real runs predicts the lap time, then I go and try to beat it.</p>
+                    <a href="https://github.com/Jessplayz2021/js-spec-garage" target="_blank" rel="noopener noreferrer">Read the code ↗</a>
                 </article>
             </div>
         </section>
