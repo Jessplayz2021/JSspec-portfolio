@@ -694,7 +694,7 @@ section[id] { scroll-margin-top: 80px; }
 /* Phones: the links sit on their own row under the name, on every page. */
 @media (max-width: 700px) {
     body { padding: 12px 0; }
-    .nav-wrap { position: static; }
+    .nav-wrap { position: relative; top: 0; }
     .nav-wrap nav.nav { flex-wrap: wrap; justify-content: space-between; padding: 9px 12px 4px; gap: 4px 12px; }
     nav.nav .nav-links { order: 3; width: 100%; display: flex; justify-content: space-between; gap: 0; }
     nav.nav .nav-links a { padding: 10px 6px; font-size: 14px; }
