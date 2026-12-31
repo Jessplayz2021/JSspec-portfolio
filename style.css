@@ -764,8 +764,8 @@ section[id] { scroll-margin-top: 80px; }
 
 /* Less room: the street runs off the side and slides along, so what you open is always just below it. */
 @media (max-width: 1000px) {
-    .street { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x proximity; margin-inline: calc(50% - 50vw); padding: 6px calc(50vw - 50%) 14px; scroll-padding-inline: calc(50vw - 50%); }
-    .street li { flex: 0 0 112px; scroll-snap-align: start; }
+    .street { display: flex; gap: 18px; overflow-x: auto; margin-inline: calc(50% - 50vw); padding: 6px calc(50vw - 50%) 14px; }
+    .street li { flex: 0 0 112px; }
     .rooms.is-street .room.is-open { grid-template-columns: 1fr; }
     .rooms.is-street .project-body { padding: 24px; }
     .rooms.is-street .project h3 { font-size: 25px; }
