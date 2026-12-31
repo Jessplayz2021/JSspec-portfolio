@@ -287,3 +287,33 @@ if (supportForm) {
         window.location.href = `mailto:jsspec.contact@gmail.com?subject=${subject}&body=${body}`;
     });
 }
+
+// Selected work: a street of front doors. A door is a plain link to its project, so without this the
+// projects are simply listed under the street. With it, one door is open at a time and shows its own.
+const rooms = document.getElementById("rooms");
+if (rooms) {
+    const doors = [...document.querySelectorAll(".street .door")];
+    const roomOf = (door) => document.getElementById(door.hash.slice(1));
+    const openDoor = (door) => {
+        for (const other of doors) {
+            const open = other === door;
+            if (open) other.setAttribute("aria-current", "true");
+            else other.removeAttribute("aria-current");
+            roomOf(other).classList.toggle("is-open", open);
+        }
+    };
+    // A shared link such as #p-convert opens that door.
+    const fromAddress = () => doors.find((door) => door.hash === location.hash);
+
+    rooms.classList.add("is-street");
+    openDoor(fromAddress() ?? doors[0]);
+    for (const door of doors) {
+        door.addEventListener("click", (event) => {
+            if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+            event.preventDefault();
+            openDoor(door);
+            history.replaceState(null, "", door.hash);
+        });
+    }
+    window.addEventListener("hashchange", () => { const door = fromAddress(); if (door) openDoor(door); });
+}

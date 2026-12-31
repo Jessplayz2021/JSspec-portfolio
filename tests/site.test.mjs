@@ -313,6 +313,19 @@ test("links to a section on the same site land on one that exists", () => {
     assert.deepEqual(problems, []);
 });
 
+test("every door on the street leads to its own project, and only a public one has its lamp on", () => {
+    const html = page("index.html");
+    const doors = [...html.matchAll(/<a class="door ([^"]*)" href="#(p-[\w-]+)">.*?<span class="door-state">([^<]+)<\/span>/g)].map(([, classes, id, state]) => ({ dark: classes.includes("is-dark"), id, state }));
+    const rooms = [...html.matchAll(/<article class="project room" id="(p-[\w-]+)">([\s\S]*?)<\/article>/g)].map(([, id, body]) => ({ id, body }));
+    assert.ok(doors.length > 0);
+    assert.deepEqual(doors.map((door) => door.id), rooms.map((room) => room.id));
+    for (const [i, door] of doors.entries()) {
+        const isPrivate = rooms[i].body.includes("Private. Ask me about it");
+        assert.equal(door.dark, isPrivate, door.id);
+        assert.equal(door.state, isPrivate ? "Private" : "Open", door.id);
+    }
+});
+
 // ---- The helpers themselves ------------------------------------------------------------------
 
 test("helpers: finding the bare jsspec.uk", () => {
