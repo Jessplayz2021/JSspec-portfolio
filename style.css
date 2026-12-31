@@ -723,3 +723,55 @@ section[id] { scroll-margin-top: 80px; }
 @media (max-width: 335px) {
     nav.nav .nav-links a { padding: 10px 0; font-size: 12px; }
 }
+
+/* Selected work as a street of front doors (#projects). Each door goes to its project below it. With
+   JavaScript only the open door's project shows and the door swings; without it, they're all there. */
+.street-note { margin: 0 0 26px; font-size: 17px; color: var(--muted); }
+.street { list-style: none; margin: 0 0 30px; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 20px; }
+.door { display: flex; flex-direction: column; align-items: center; text-align: center; border-radius: 10px; padding: 6px 0 8px; }
+.door:focus-visible { outline: 3px solid var(--mint); outline-offset: 4px; }
+.lamp { width: 26px; height: 18px; margin-bottom: 14px; background: #5f6b74; clip-path: polygon(22% 0, 78% 0, 100% 72%, 86% 72%, 86% 100%, 14% 100%, 14% 72%, 0 72%); position: relative; }
+.lamp::after { content: ""; position: absolute; left: 14%; right: 14%; bottom: 0; height: 6px; background: #ffdf94; }
+.is-dark .lamp::after { background: #39444b; }
+.frame { position: relative; display: block; width: 100%; max-width: 124px; aspect-ratio: 5 / 9; border: 7px solid #e4e0d6; border-bottom: 0; background: linear-gradient(#ffe9b8, #f3b95c); box-shadow: 0 9px 0 -1px #56636b, 0 -14px 34px -6px rgb(255 223 148 / .28); perspective: 700px; }
+.is-dark .frame { background: linear-gradient(#3b474e, #232c31); box-shadow: 0 9px 0 -1px #56636b; }
+.leaf { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; background: var(--door); color: var(--sign, #fff); transform-origin: left center; transition: transform .55s cubic-bezier(.3, .9, .4, 1); }
+.leaf svg { width: 54%; margin-top: 13%; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.panels { position: absolute; left: 11%; right: 11%; bottom: 7%; height: 42%; border: 3px solid rgb(0 0 0 / .26); }
+.panels::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 13px; margin-left: -6.5px; background: var(--door); border: solid rgb(0 0 0 / .26); border-width: 0 3px; }
+.knob { position: absolute; right: 7%; top: 46%; width: 9px; height: 9px; border-radius: 50%; background: #e3c06a; }
+.is-dark .leaf { filter: brightness(.72); }
+.door:hover .leaf { transform: rotateY(-16deg); }
+.door[aria-current="true"] .leaf { transform: rotateY(-58deg); }
+.door-name { margin-top: 22px; font-weight: 700; font-size: 17px; line-height: 1.3; }
+.door-state { font-size: 14px; color: #ffdf94; }
+.is-dark .door-state { color: var(--muted); }
+.door[aria-current="true"] .door-name { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; text-decoration-color: var(--mint); }
+.door-tune { --door: #1b7f74; } .door-onenudge { --door: #2b6cb0; } .door-strict-dad { --door: #f4f4f0; --sign: #c8102e; }
+.door-garage { --door: #c4571a; } .door-convert { --door: #e0b020; --sign: #201a05; } .door-hub { --door: #2d5a3c; --sign: #b9ee8f; }
+.door-idm { --door: #6b22b3; } .door-os { --door: #46505f; }
+.room { scroll-margin-top: 90px; }
+.rooms.is-street { display: block; }
+.rooms.is-street .room { display: none; }
+.rooms.is-street .room.is-open { display: grid; grid-template-columns: 1.45fr 1fr; align-items: center; animation: room-in .4s ease-out; }
+.rooms.is-street .room:hover { transform: none; border-color: var(--line); }
+.rooms.is-street .room > .shot { border-bottom: 0; }
+.rooms.is-street .project-body { padding: 34px 38px; justify-content: center; }
+.rooms.is-street .project h3 { font-size: 29px; }
+.rooms.is-street .project p { font-size: 17px; line-height: 1.65; }
+.rooms.is-street .project-body .text-link { margin-top: 6px; font-size: 16px; }
+@keyframes room-in { from { opacity: 0; transform: translateY(-10px); } }
+
+/* Less room: the street runs off the side and slides along, so what you open is always just below it. */
+@media (max-width: 1000px) {
+    .street { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x proximity; margin-inline: calc(50% - 50vw); padding: 6px calc(50vw - 50%) 14px; scroll-padding-inline: calc(50vw - 50%); }
+    .street li { flex: 0 0 112px; scroll-snap-align: start; }
+    .rooms.is-street .room.is-open { grid-template-columns: 1fr; }
+    .rooms.is-street .project-body { padding: 24px; }
+    .rooms.is-street .project h3 { font-size: 25px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .leaf { transition: none; }
+    .rooms.is-street .room.is-open { animation: none; }
+}

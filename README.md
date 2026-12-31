@@ -25,6 +25,7 @@ Plain HTML, CSS and JavaScript. No framework, no build step and no dependencies.
 - `script.js` is shared by every page. It runs the mode picker (each page sets `data-mode` on `<body>`, and the picker moves between pages), the leaderboard and the Support form.
 - `leaderboard-data.js` is the leaderboard snapshot. It's generated, not edited by hand (see below).
 
+- Selected work on the Eco page is a street of front doors. A lit lamp means the project is public, an unlit one means it's private. Each door is a plain link to its project underneath, so without JavaScript they're simply all listed; with it, one door is open at a time.
 - `images/` holds the screenshots, icons and the share picture. The app screenshots are the real apps running with demo data, never live data.
 
 **Who wrote what:** I wrote the original site by hand. The December 2026 refresh (new home and Sport pages, screenshots and phone menu) was written by Claude to my brief, and it only went live when I merged it.

@@ -97,18 +97,19 @@
                 </div>
                 <p>I set the brief for each of these, reviewed and quality-checked the result, and decided what shipped.</p>
             </div>
-            <div class="project-grid">
-                <article class="project">
-                    <img class="shot" src="images/hub.webp" width="1400" height="875" loading="lazy" alt="The JS Spec Hub home page with four of six apps running and a round engine start-stop button">
-                    <div class="project-body">
-                        <div class="project-top"><span>Node.js · PWA</span></div>
-                        <h3>JS SPEC // HUB</h3>
-                        <p>One home page for every app I run: live status and uptime, widgets, and a BMW-style engine button that
-                            starts or stops the lot, from the PC or my phone.</p>
-                        <a class="text-link" href="mailto:jsspec.contact@gmail.com?subject=JS%20Spec%20Hub">Private. Ask me about it ↗</a>
-                    </div>
-                </article>
-                <article class="project">
+            <p class="street-note">Lamp on? Go on in. Lamp off means it's private, but you can still look through the door.</p>
+            <ul class="street">
+                <li><a class="door door-tune" href="#p-tune"><span class="lamp"></span><span class="frame"><span class="leaf"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 6V34M20 6V34M30 6V34M6 14H14M16 25H24M26 11H34"/></svg><span class="panels"></span><span class="knob"></span></span></span><span class="door-name">Tune</span><span class="door-state">Open</span></a></li>
+                <li><a class="door door-onenudge" href="#p-onenudge"><span class="lamp"></span><span class="frame"><span class="leaf"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 11H34V30H6ZM6 12L20 23L34 12"/></svg><span class="panels"></span><span class="knob"></span></span></span><span class="door-name">OneNudge</span><span class="door-state">Open</span></a></li>
+                <li><a class="door door-strict-dad" href="#p-strict-dad"><span class="lamp"></span><span class="frame"><span class="leaf"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 22L16 32L34 9"/></svg><span class="panels"></span><span class="knob"></span></span></span><span class="door-name">Strict Dad</span><span class="door-state">Open</span></a></li>
+                <li><a class="door door-garage" href="#p-garage"><span class="lamp"></span><span class="frame"><span class="leaf"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 26V20L10 12H28L34 20V26ZM10 26V31M30 26V31"/></svg><span class="panels"></span><span class="knob"></span></span></span><span class="door-name">Garage Draft</span><span class="door-state">Open</span></a></li>
+                <li><a class="door door-convert" href="#p-convert"><span class="lamp"></span><span class="frame"><span class="leaf"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 14H30L25 8M32 26H10L15 32"/></svg><span class="panels"></span><span class="knob"></span></span></span><span class="door-name">Convert</span><span class="door-state">Open</span></a></li>
+                <li><a class="door door-hub is-dark" href="#p-hub"><span class="lamp"></span><span class="frame"><span class="leaf"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 20L20 8L34 20M10 18V33H30V18"/></svg><span class="panels"></span><span class="knob"></span></span></span><span class="door-name">Hub</span><span class="door-state">Private</span></a></li>
+                <li><a class="door door-idm is-dark" href="#p-idm"><span class="lamp"></span><span class="frame"><span class="leaf"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 35V7M10 9H31V17H10"/></svg><span class="panels"></span><span class="knob"></span></span></span><span class="door-name">IDM</span><span class="door-state">Private</span></a></li>
+                <li><a class="door door-os is-dark" href="#p-os"><span class="lamp"></span><span class="frame"><span class="leaf"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 8H32V17H8ZM8 23H32V32H8ZM13 12.5H13.1M13 27.5H13.1"/></svg><span class="panels"></span><span class="knob"></span></span></span><span class="door-name">OS</span><span class="door-state">Private</span></a></li>
+            </ul>
+            <div class="project-grid rooms" id="rooms">
+                <article class="project room" id="p-tune">
                     <img class="shot" src="images/tune.webp" width="1400" height="875" loading="lazy" alt="JS Spec Tune showing suggested tyre pressures and gearing for a car, each with a reason">
                     <div class="project-body">
                         <div class="project-top"><span>JavaScript · Live</span></div>
@@ -118,7 +119,7 @@
                         <a class="text-link" href="https://tune.jsspec.uk/">Try it ↗</a>
                     </div>
                 </article>
-                <article class="project">
+                <article class="project room" id="p-onenudge">
                     <img class="shot" src="images/onenudge.webp" width="1400" height="875" loading="lazy" alt="OneNudge's reminder dashboard with fields for a student, an employer and a due date">
                     <div class="project-body">
                         <div class="project-top"><span>JavaScript · Live</span></div>
@@ -128,7 +129,57 @@
                         <a class="text-link" href="https://onenudge.jsspec.uk/">Try it ↗</a>
                     </div>
                 </article>
-                <article class="project">
+                <article class="project room" id="p-strict-dad">
+                    <img class="shot" src="images/strict-dad.webp" width="1400" height="875" loading="lazy" alt="Strict Dad's status page: four recent verdicts on made-up pull requests, three passed and one failed with a high finding">
+                    <div class="project-body">
+                        <div class="project-top"><span>Node.js · GitHub Actions</span></div>
+                        <h3>JS SPEC // STRICT DAD</h3>
+                        <p>The code reviewer that every change has to get past. It runs the tests and security checks, gets an independent AI review,
+                            then signs the verdict so it can't be faked.</p>
+                        <a class="text-link" href="https://github.com/Jessplayz2021/js-spec-strict-dad">Read the code ↗</a>
+                    </div>
+                </article>
+                <article class="project room" id="p-garage">
+                    <img class="shot" src="images/garage.webp" width="1400" height="875" loading="lazy" alt="Garage Draft choosing engine, turbo and weight parts for a car, with the budget and class target beside them">
+                    <div class="project-body">
+                        <div class="project-top"><span>Node.js</span></div>
+                        <h3>JS SPEC // GARAGE DRAFT</h3>
+                        <p>A car-building game that predicts your lap time. Pick the parts, stay inside the budget and see how close the prediction
+                            gets.</p>
+                        <a class="text-link" href="https://github.com/Jessplayz2021/js-spec-garage">Read the code ↗</a>
+                    </div>
+                </article>
+                <article class="project room" id="p-convert">
+                    <img class="shot" src="images/convert.webp" width="1400" height="875" loading="lazy" alt="Convert's start page: drop files in or open a ZIP or RAR, with nothing uploaded">
+                    <div class="project-body">
+                        <div class="project-top"><span>JavaScript · Works offline</span></div>
+                        <h3>JS SPEC // CONVERT</h3>
+                        <p>Converts pictures, spreadsheets and text, and opens ZIPs and RARs, without uploading them. The files never leave your
+                            device.</p>
+                        <a class="text-link" href="https://github.com/Jessplayz2021/js-spec-convert">Read the code ↗</a>
+                    </div>
+                </article>
+                <article class="project room" id="p-hub">
+                    <img class="shot" src="images/hub.webp" width="1400" height="875" loading="lazy" alt="The JS Spec Hub home page with four of six apps running and a round engine start-stop button">
+                    <div class="project-body">
+                        <div class="project-top"><span>Node.js · PWA</span></div>
+                        <h3>JS SPEC // HUB</h3>
+                        <p>One home page for every app I run: live status and uptime, widgets, and a BMW-style engine button that
+                            starts or stops the lot, from the PC or my phone.</p>
+                        <a class="text-link" href="mailto:jsspec.contact@gmail.com?subject=JS%20Spec%20Hub">Private. Ask me about it ↗</a>
+                    </div>
+                </article>
+                <article class="project room" id="p-idm">
+                    <img class="shot" src="images/idm.webp" width="1400" height="875" loading="lazy" alt="IDM's approvals page: a made-up agent proposal with a plain-English summary, waiting for Approve or Reject">
+                    <div class="project-body">
+                        <div class="project-top"><span>Node.js · PWA</span></div>
+                        <h3>JS SPEC // IDM</h3>
+                        <p>Where I approve ideas and merge pull requests. Nothing joins the queue or reaches main until I say so, and it checks
+                            everything again first.</p>
+                        <a class="text-link" href="mailto:jsspec.contact@gmail.com?subject=JS%20Spec%20IDM">Private. Ask me about it ↗</a>
+                    </div>
+                </article>
+                <article class="project room" id="p-os">
                     <div class="shot term" role="img" aria-label="Example of the JS Spec OS login banner: five of five apps up"><pre aria-hidden="true"><b>$</b> ssh mini-pc
 JS SPEC // OS
 <i>●</i> 5/5 apps up</pre></div>
@@ -141,9 +192,6 @@ JS SPEC // OS
                     </div>
                 </article>
             </div>
-            <p class="also">Also public: <a href="https://github.com/Jessplayz2021/js-spec-garage">Garage Draft</a>, a car-building game
-                that predicts your lap time, and <a href="https://github.com/Jessplayz2021/js-spec-convert">Convert</a>, which converts
-                files without uploading them.</p>
         </section>
         <section id="by-hand" class="section">
             <div class="section-head">
